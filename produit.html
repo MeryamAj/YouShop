@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordinateur portable HP | ShopManager</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+<header class="sticky top-0 z-10 border-b border-slate-200 bg-white">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <a href="index.html" class="text-xl font-bold text-indigo-600">ShopManager</a>
+    <div class="flex items-center gap-4 text-sm font-medium">
+      <a href="index.html">Catalogue</a>
+      <a href="admin-produits.html">Admin</a>
+      <a href="panier.html" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Panier <span class="ml-1 rounded-full bg-white px-2 text-indigo-700">3</span></a>
+    </div>
+  </nav>
+</header>
+<main class="mx-auto max-w-6xl px-4 py-8">
+<a href="index.html" class="text-sm text-indigo-600">Retour au catalogue</a>
+<div class="mt-4 grid gap-8 md:grid-cols-2">
+  <img src="https://images.unsplash.com/photo-1600194990375-5d1d0b28781c?auto=format&fit=crop&w=800&q=70" alt="Ordinateur portable HP" class="aspect-square w-full rounded-2xl object-cover">
+  <div class="space-y-4">
+    <p class="text-sm font-semibold uppercase text-indigo-600">Informatique</p>
+    <h1 class="text-3xl font-bold">Ordinateur portable HP</h1>
+    <p class="text-2xl font-bold">6 500 DH</p>
+    <p class="text-slate-600">PC portable HP Intel Core i5</p>
+    <p class="text-sm text-emerald-700">En stock : 10 unités</p>
+    <div class="flex gap-2"><span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs">Nouveau</span><span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs">Bureau</span></div>
+    <form method="post" class="flex gap-3">
+      <input type="number" name="quantite" value="1" min="1" max="10" aria-label="Quantité" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm !w-24">
+      <button class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Ajouter au panier</button>
+    </form>
+  </div>
+</div>
+</main>
+</body>
+</html>
