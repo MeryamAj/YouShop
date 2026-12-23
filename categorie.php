@@ -15,11 +15,12 @@ http_response_code(405);
 exit;
 }
 [$nom] = validercategorie();
-$check = $pdo->prepare('SELECT id FROM categories WHERE id = ?');
-if (!$check->fetch()){
-exit('Categorie inexistante');
+$check = $pdo->prepare('SELECT nom FROM categorie WHERE nom = ?');
+$check->execute([$nom]);
+if ($check->fetch()){
+exit('Categorie existe deja');
 }
-$sql = 'INSERT INTO produits (nom)
+$sql = 'INSERT INTO categorie (nom)
 VALUES (?)';
 $stmt = $pdo->prepare($sql);
 $stmt->execute([$nom]);
