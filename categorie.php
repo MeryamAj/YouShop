@@ -24,5 +24,5 @@ $sql = 'INSERT INTO categorie (nom)
 VALUES (?)';
 $stmt = $pdo->prepare($sql);
 $stmt->execute([$nom]);
-header('Location: index.php');
+header('Location: affichercategorie.php');
 exit;
