@@ -54,7 +54,10 @@ $categories = $pdo->query($sql)->fetchAll();
         <td class="px-4 py-3 font-medium"><?= htmlspecialchars($categorie['nom']) ?></td>
         <td class="whitespace-nowrap px-4 py-3">
             <a href="modifiercategorie.php?id=<?= $categorie['id'] ?>" class="mr-3 font-semibold text-indigo-600">Modifier</a>
-            <button class="font-semibold text-red-600">Supprimer</button>
+             <form method="POST" action="supprimercategorie.php">
+                <input type="hidden" name="id" value="<?= (int)$categorie['id'] ?>">
+                <button class="font-semibold text-red-600" type="submit">Supprimer</button>
+            </form>
         </td>
 </tr>
 
