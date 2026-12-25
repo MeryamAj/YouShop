@@ -83,4 +83,7 @@ INSERT INTO produit_tag (produit_id, tag_id) VALUES
 (5, 1),
 (5, 4);
 SELECT * FROM categorie;
+SELECT * FROM produite;
+
+SELECT * FROM tag;
 

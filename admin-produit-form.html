@@ -1,32 +1,74 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ajouter / modifier un produit | ShopManager</title>
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajouter / modifier un produit | ShopManager</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="min-h-screen bg-slate-50 text-slate-800">
-<div class="md:flex md:min-h-screen">
-<aside class="bg-slate-900 p-4 text-white md:w-60">
-  <p class="mb-4 text-xl font-bold">ShopManager</p>
-  <nav class="flex flex-wrap gap-1 text-sm md:flex-col"><a href="admin-produits.html" class="rounded-lg px-3 py-2 hover:bg-slate-800">Produits</a><a href="admin-categories.html" class="rounded-lg px-3 py-2 hover:bg-slate-800">Catégories</a><a href="admin-tags.html" class="rounded-lg px-3 py-2 hover:bg-slate-800">Tags</a><a href="index.html" class="rounded-lg px-3 py-2 hover:bg-slate-800">Voir la boutique</a></nav>
-</aside>
-<main class="min-w-0 flex-1 p-4 md:p-8">
-<h1 class="mb-6 text-2xl font-bold">Ajouter / modifier un produit</h1>
-<p role="alert" class="mb-4 max-w-2xl rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">Veuillez corriger les champs signalés.</p>
-<form method="post" enctype="multipart/form-data" class="rounded-2xl border border-slate-200 bg-white grid max-w-2xl gap-4 p-6 sm:grid-cols-2">
-<label class="block text-sm font-medium sm:col-span-2">Nom<div class="mt-1"><input name="nom" maxlength="100" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></div></label>
-<label class="block text-sm font-medium ">Prix (DH)<div class="mt-1"><input type="number" name="prix" min="0" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm !border-red-400"><p class="mt-1 text-xs text-red-600">Le prix est obligatoire.</p></div></label>
-<label class="block text-sm font-medium ">Quantité<div class="mt-1"><input type="number" name="quantite" min="0" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></div></label>
-<label class="block text-sm font-medium ">Catégorie<div class="mt-1"><select name="categorie_id" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"><option value="">Choisir...</option><option value="1">Informatique</option><option value="2">Mobilier</option><option value="3">Fournitures</option><option value="4">Electronique</option><option value="5">Reseau</option></select></div></label>
-<label class="block text-sm font-medium ">Image<div class="mt-1"><input type="file" name="imagee" accept="image/*" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></div></label>
-<label class="block text-sm font-medium sm:col-span-2">Description<div class="mt-1"><textarea name="descriptione" maxlength="100" rows="3" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></textarea></div></label>
-<fieldset class="sm:col-span-2"><legend class="mb-2 text-sm font-medium">Tags</legend><div class="flex flex-wrap gap-4"><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="tags[]" value="1">Nouveau</label><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="tags[]" value="2">Promo</label><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="tags[]" value="3">Bureau</label><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="tags[]" value="4">Sans fil</label></div></fieldset>
-<div class="flex gap-3 sm:col-span-2"><button class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Enregistrer</button><a href="admin-produits.html" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-100">Annuler</a></div>
-</form>
-</main>
-</div>
+  <div class="md:flex md:min-h-screen">
+    <aside class="bg-slate-900 p-4 text-white md:w-60">
+      <p class="mb-4 text-xl font-bold">ShopManager</p>
+      <nav class="flex flex-wrap gap-1 text-sm md:flex-col"><a href="admin-produits.html"
+          class="rounded-lg px-3 py-2 hover:bg-slate-800">Produits</a><a href="admin-categories.html"
+          class="rounded-lg px-3 py-2 hover:bg-slate-800">Catégories</a><a href="admin-tags.html"
+          class="rounded-lg px-3 py-2 hover:bg-slate-800">Tags</a><a href="index.html"
+          class="rounded-lg px-3 py-2 hover:bg-slate-800">Voir la boutique</a></nav>
+    </aside>
+    <main class="min-w-0 flex-1 p-4 md:p-8">
+      <h1 class="mb-6 text-2xl font-bold">Ajouter / modifier un produit</h1>
+      <p role="alert" class="mb-4 max-w-2xl rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        Veuillez corriger les champs signalés.</p>
+      <form enctype="multipart/form-data" id="form" action="ajouterproduit.php" method="POST"
+        class="rounded-2xl border border-slate-200 bg-white grid max-w-2xl gap-4 p-6 sm:grid-cols-2">
+        <label class="block text-sm font-medium sm:col-span-2">Nom<div class="mt-1"><input name="nom" maxlength="100"
+              required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></div></label>
+        <label class="block text-sm font-medium ">Prix (DH)<div class="mt-1"><input type="number" name="prix" min="0"
+              required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm !border-red-400">
+            <p class="mt-1 text-xs text-red-600">Le prix est obligatoire.</p>
+          </div></label>
+        <label class="block text-sm font-medium ">Quantité<div class="mt-1"><input type="number" name="quantite" min="0"
+              required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></div></label>
+        <label class="block text-sm font-medium ">Catégorie<div class="mt-1"><select name="categorie_id" required
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+              <option value="">Choisir...</option>
+              <option value="1">Informatique</option>
+              <option value="2">Mobilier</option>
+              <option value="3">Fournitures</option>
+              <option value="4">Electronique</option>
+              <option value="5">Reseau</option>
+            </select></div></label>
+        <label class="block text-sm font-medium ">Image<div class="mt-1"><input type="file" name="imagee"
+              accept="image/*" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></div>
+          </label>
+        <label class="block text-sm font-medium sm:col-span-2">Description<div class="mt-1"><textarea
+              name="descriptione" maxlength="100" rows="3" required
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></textarea></div></label>
+        <fieldset class="sm:col-span-2">
+          <legend class="mb-2 text-sm font-medium">Tags</legend>
+          <div class="flex flex-wrap gap-4">
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" name="tags[]" value="1">Nouveau</label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" name="tags[]" value="2">Promo</label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" name="tags[]" value="3">Bureau</label>
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" name="tags[]" value="4">Sans fil</label>
+          </div>
+        </fieldset>
+        <div class="flex gap-3 sm:col-span-2"><button
+            class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Enregistrer</button><a
+            href="admin-produits.html"
+            class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-100">Annuler</a>
+        </div>
+      </form>
+    </main>
+  </div>
 </body>
+
 </html>

@@ -1,25 +1,77 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tags | ShopManager</title>
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tags | ShopManager</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="min-h-screen bg-slate-50 text-slate-800">
-<div class="md:flex md:min-h-screen">
-<aside class="bg-slate-900 p-4 text-white md:w-60">
-  <p class="mb-4 text-xl font-bold">ShopManager</p>
-  <nav class="flex flex-wrap gap-1 text-sm md:flex-col"><a href="admin-produits.html" class="rounded-lg px-3 py-2 hover:bg-slate-800">Produits</a><a href="admin-categories.html" class="rounded-lg px-3 py-2 hover:bg-slate-800">Catégories</a><a href="admin-tags.html" class="rounded-lg px-3 py-2 bg-indigo-600">Tags</a><a href="index.html" class="rounded-lg px-3 py-2 hover:bg-slate-800">Voir la boutique</a></nav>
-</aside>
-<main class="min-w-0 flex-1 p-4 md:p-8">
-<h1 class="mb-6 text-2xl font-bold">Tags</h1>
-<div class="max-w-2xl">
-<form id="form" method="post" class="rounded-2xl border border-slate-200 bg-white mb-6 flex flex-wrap gap-3 p-4">
-<input name="nom" maxlength="100" required placeholder="Nom (tag)" aria-label="Nom" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm !w-auto flex-1"><button class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Enregistrer</button></form>
-<div class="rounded-2xl border border-slate-200 bg-white overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-100"><tr><th class="px-4 py-3">ID</th><th class="px-4 py-3">Nom</th><th class="px-4 py-3">Actions</th></tr></thead><tbody class="divide-y divide-slate-200"><tr><td class="px-4 py-3">1</td><td class="px-4 py-3 font-medium">Nouveau</td><td class="whitespace-nowrap px-4 py-3"><a href="#form" class="mr-3 font-semibold text-indigo-600">Modifier</a><button class="font-semibold text-red-600">Supprimer</button></td></tr><tr><td class="px-4 py-3">2</td><td class="px-4 py-3 font-medium">Promo</td><td class="whitespace-nowrap px-4 py-3"><a href="#form" class="mr-3 font-semibold text-indigo-600">Modifier</a><button class="font-semibold text-red-600">Supprimer</button></td></tr><tr><td class="px-4 py-3">3</td><td class="px-4 py-3 font-medium">Bureau</td><td class="whitespace-nowrap px-4 py-3"><a href="#form" class="mr-3 font-semibold text-indigo-600">Modifier</a><button class="font-semibold text-red-600">Supprimer</button></td></tr><tr><td class="px-4 py-3">4</td><td class="px-4 py-3 font-medium">Sans fil</td><td class="whitespace-nowrap px-4 py-3"><a href="#form" class="mr-3 font-semibold text-indigo-600">Modifier</a><button class="font-semibold text-red-600">Supprimer</button></td></tr></tbody></table></div></div>
-</main>
-</div>
+    <div class="md:flex md:min-h-screen">
+        <aside class="bg-slate-900 p-4 text-white md:w-60">
+            <p class="mb-4 text-xl font-bold">ShopManager</p>
+            <nav class="flex flex-wrap gap-1 text-sm md:flex-col"><a href="admin-produits.html"
+                    class="rounded-lg px-3 py-2 hover:bg-slate-800">Produits</a><a href="admin-categories.html"
+                    class="rounded-lg px-3 py-2 hover:bg-slate-800">Catégories</a><a href="admin-tags.html"
+                    class="rounded-lg px-3 py-2 bg-indigo-600">Tags</a><a href="index.html"
+                    class="rounded-lg px-3 py-2 hover:bg-slate-800">Voir la boutique</a></nav>
+        </aside>
+        <main class="min-w-0 flex-1 p-4 md:p-8">
+            <h1 class="mb-6 text-2xl font-bold">Tags</h1>
+            <div class="max-w-2xl">
+                <form id="form" method="post"
+                    class="rounded-2xl border border-slate-200 bg-white mb-6 flex flex-wrap gap-3 p-4">
+                    <input name="nom" maxlength="100" required placeholder="Nom (tag)" aria-label="Nom"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm !w-auto flex-1"><button
+                        class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Enregistrer</button>
+                </form>
+                <div class="rounded-2xl border border-slate-200 bg-white overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th class="px-4 py-3">ID</th>
+                                <th class="px-4 py-3">Nom</th>
+                                <th class="px-4 py-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="px-4 py-3">1</td>
+                                <td class="px-4 py-3 font-medium">Nouveau</td>
+                                <td class="whitespace-nowrap px-4 py-3"><a href="#form"
+                                        class="mr-3 font-semibold text-indigo-600">Modifier</a><button
+                                        class="font-semibold text-red-600">Supprimer</button></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">2</td>
+                                <td class="px-4 py-3 font-medium">Promo</td>
+                                <td class="whitespace-nowrap px-4 py-3"><a href="#form"
+                                        class="mr-3 font-semibold text-indigo-600">Modifier</a><button
+                                        class="font-semibold text-red-600">Supprimer</button></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">3</td>
+                                <td class="px-4 py-3 font-medium">Bureau</td>
+                                <td class="whitespace-nowrap px-4 py-3"><a href="#form"
+                                        class="mr-3 font-semibold text-indigo-600">Modifier</a><button
+                                        class="font-semibold text-red-600">Supprimer</button></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">4</td>
+                                <td class="px-4 py-3 font-medium">Sans fil</td>
+                                <td class="whitespace-nowrap px-4 py-3"><a href="#form"
+                                        class="mr-3 font-semibold text-indigo-600">Modifier</a><button
+                                        class="font-semibold text-red-600">Supprimer</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
 </body>
+
 </html>
